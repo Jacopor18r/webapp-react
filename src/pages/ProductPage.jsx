@@ -1,0 +1,8 @@
+export default function ProductPage() {
+    return (
+        <section>
+            <h1>Product Page</h1>
+            <p>Scopri i nostri prodotti.</p>
+        </section>
+    )
+}
