@@ -34,7 +34,8 @@ export default function AppHeader() {
 
     return (
         <header
-            className={`fixed inset-x-0 top-4 z-50 mx-auto flex max-w-4xl items-center justify-between rounded-full px-8 py-4 transition-colors duration-700 ${atTop
+
+            className={`fixed inset-x-0 top-4 z-50 mx-auto flex max-w-4xl items-center justify-between rounded-full border px-8 py-4 transition-colors duration-1500 ${atTop
                 ? "bg-white/90 text-black"
                 : "bg-black/90 text-white backdrop-blur"
                 }`}
