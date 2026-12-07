@@ -6,6 +6,7 @@ import ContactPage from "./pages/ContactPage"
 import AppLayout from "./layout/AppLayout"
 import NotFound from "./pages/NotFound"
 import SingleProductPage from "./pages/SingleProductPage"
+import NewProductPage from "./pages/NewProductPage"
 
 
 
@@ -20,6 +21,7 @@ function App() {
           <Route path="/product" element={<ProductPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/product/:id" element={<SingleProductPage />} />
+          <Route path="/new-product" element={<NewProductPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

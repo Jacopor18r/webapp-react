@@ -18,6 +18,10 @@ const navLink = [
         label: 'Contact',
         path: '/contact'
     },
+    {
+        label: 'New Product',
+        path: '/new-product'
+    },
 ];
 
 export default function AppHeader() {

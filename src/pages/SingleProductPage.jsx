@@ -37,7 +37,7 @@ export default function SingleProductPage() {
             } catch (e) {
                 setError(e.message);
             } finally {
-                // setIsLoading(false);
+                setIsLoading(false);
             }
         }
 
