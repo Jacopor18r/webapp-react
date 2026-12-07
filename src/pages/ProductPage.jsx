@@ -10,7 +10,7 @@ export default function ProductPage() {
     useEffect(() => {
         async function fetchProducts() {
             setIsLoading(true)
-            await new Promise((res) => setTimeout(res, 2000));
+            await new Promise((res) => setTimeout(res, 500));
             const response = await fetch(`${backendApi}products`);
             const data = await response.json();
             console.log(data);
@@ -36,7 +36,7 @@ export default function ProductPage() {
                                 <h3 className="text-lg font-semibold">{product.title}</h3>
                             </div>
                             <div>
-                                <Link to="">APRI PRODOTTO</Link>
+                                <Link to={`/product/${product.id}`}>APRI PRODOTTO</Link>
                             </div>
                         </div>
                     </div>
