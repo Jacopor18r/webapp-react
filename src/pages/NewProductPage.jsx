@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import { useState } from "react"
 import { backendApi } from "../libs/vars";
+import { useNavigate } from "react-router";
 
 export default function NewProductPage() {
+
+    const navigate = useNavigate();
 
     const [fields, setFields] = useState({
         title: "",
@@ -28,8 +31,21 @@ export default function NewProductPage() {
         fetchCategories();
     }, []);
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
+
+        const response = await fetch(`${backendApi}products`, {
+            method: 'POST',
+            body: JSON.stringify(fields),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+        navigate(`/product/${data.id}`)
+
+
     }
 
     return (

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
+import DeleteProduct from "../components/ui/features/DeleteProduct";
 
 export default function SingleProductPage() {
 
@@ -67,6 +68,7 @@ export default function SingleProductPage() {
                     <p className="mb-4 text-xl font-semibold text-gray-800">
                         Prezzo: €{product.price}
                     </p>
+                    <DeleteProduct id={id} />
                 </article>
             )}
         </section>
