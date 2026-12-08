@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
-import DeleteProduct from "../components/ui/features/DeleteProduct";
+import DeleteProduct from "../components/features/DeleteProduct";
 
 export default function SingleProductPage() {
 
@@ -68,6 +68,7 @@ export default function SingleProductPage() {
                     <p className="mb-4 text-xl font-semibold text-gray-800">
                         Prezzo: €{product.price}
                     </p>
+                    <Link to={`/update-product/${id}`}>EDIT</Link>
                     <DeleteProduct id={id} />
                 </article>
             )}

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { backendApi } from "../../../libs/vars";
+import { backendApi } from "../../libs/vars";
 import { toast } from "react-toastify";
 
 export default function DeleteProduct({ id }) {
