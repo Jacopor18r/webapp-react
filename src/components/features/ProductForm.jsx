@@ -164,6 +164,25 @@ export default function NewProductPage({ updateID }) {
                         </select>
                     </div>
 
+                    {/* Img */}
+                    <div>
+                        <label htmlFor="image" className="rounded bg-blue-500 px-4 py-2 text-white">
+                            Post Image
+                        </label>
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept="image/*"
+                            onChange={(e) =>
+                                setFields((actual) => ({
+                                    ...actual,
+                                    image: e.target.files[0],
+                                }))
+                            }
+                        />
+                    </div>
+
                     {/* Tasto Creazione Prodotto */}
                     <button
                         type="submit"
