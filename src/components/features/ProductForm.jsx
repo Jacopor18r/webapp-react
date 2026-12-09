@@ -13,6 +13,7 @@ export default function NewProductPage({ updateID }) {
         price: "",
         isPublic: false,
         categoryId: 0,
+        image: null,
     });
 
     const [categories, setCategories] = useState([]);
