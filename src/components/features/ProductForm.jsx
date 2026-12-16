@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { backendApi } from "../../libs/vars";
 import Alert from "../ui/Alert";
 import { useAuth0 } from "@auth0/auth0-react";
+import defaultImg from "../../assets/defaultIMG.png";
 
 export default function NewProductPage({ updateID }) {
 
@@ -101,13 +102,13 @@ export default function NewProductPage({ updateID }) {
 
 
     return (
-        <section className="mx-auto mt-8 w-full max-w-3xl px-4">
-            <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+        <section className="mx-auto mb-10 w-full max-w-3xl px-4">
+            <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-300/80 sm:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Titolo */}
                     <div className="space-y-2">
                         <label htmlFor="title"
-                            className="block text-sm font-medium text-gray-700"
+                            className="block text-xs font-semibold uppercase tracking-wider text-gray-500"
                         >
                             Titolo prodotto
                         </label>
@@ -118,32 +119,32 @@ export default function NewProductPage({ updateID }) {
                             onChange={(e) =>
                                 setFields((actual) => ({ ...actual, title: e.target.value }))
                             }
-                            className="w-full rounded-md border border-gray-300 px-4 py-2 text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         ></input>
                     </div>
 
                     {/* Descrizione */}
                     <div className="space-y-2">
                         <label htmlFor="description"
-                            className="block text-sm font-medium text-gray-700"
+                            className="block text-xs font-semibold uppercase tracking-wider text-gray-500"
                         >
                             Descrizione prodotto
                         </label>
                         <textarea
                             id="description"
                             type="text"
-                            rows={5}
+                            rows={4}
                             value={fields.description}
                             onChange={(e) =>
                                 setFields((actual) => ({ ...actual, description: e.target.value, }))}
-                            className="w-full rounded-md border border-gray-300 px-4 py-2 text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         ></textarea>
                     </div>
 
-                    {/* Prezzo*/}
+                    {/* Prezzo */}
                     <div className="space-y-2">
                         <label htmlFor="price"
-                            className="block text-sm font-medium text-gray-700"
+                            className="block text-xs font-semibold uppercase tracking-wider text-gray-500"
                         >
                             Prezzo
                         </label>
@@ -154,12 +155,19 @@ export default function NewProductPage({ updateID }) {
                             onChange={(e) =>
                                 setFields((actual) => ({ ...actual, price: e.target.value }))
                             }
-                            className="w-full rounded-md border border-gray-300 px-4 py-2 text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         ></input>
                     </div>
 
                     {/* Pubblico-Privato */}
                     <div className="flex items-center gap-3">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Vuoi rendere questo prodotto{" "}
+                            <strong className="font-bold text-gray-700">
+                                {fields.isPublic ? "privato" : "pubblico"}
+                            </strong>
+                            ?
+                        </span>
                         <input
                             id="public"
                             type="checkbox"
@@ -167,18 +175,26 @@ export default function NewProductPage({ updateID }) {
                             onChange={(e) =>
                                 setFields((actual) => ({ ...actual, isPublic: e.target.checked }))
                             }
-                            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-200"
+                            className="peer sr-only"
                         ></input>
-                        <label htmlFor="public"
-                            className="text-sm font-medium text-gray-700"
+                        <label
+                            htmlFor="public"
+                            className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isPublic ? "bg-green-600" : "bg-red-600"
+                                }`}
                         >
-                            Vuoi rendere questo prodotto <strong>pubblico</strong>?
+                            <span
+                                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${fields.isPublic ? "translate-x-5" : "translate-x-0.5"
+                                    }`}
+                            />
+                            <span className="sr-only">
+                                {fields.isPublic ? "Prodotto pubblico" : "Prodotto privato"}
+                            </span>
                         </label>
                     </div>
 
                     {/* Categoria */}
                     <div className="space-y-2">
-                        <label htmlFor="category" className="block text-sm font-medium text-gray-700"
+                        <label htmlFor="category" className="block text-xs font-semibold uppercase tracking-wider text-gray-500"
                         >
                             Categoria prodotto
                         </label>
@@ -192,7 +208,7 @@ export default function NewProductPage({ updateID }) {
                                     categoryId: Number(e.target.value),
                                 }))
                             }
-                            className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         >
                             {/* <option value="">Seleziona una categoria</option> */}
                             {categories.map((category) => (
@@ -204,18 +220,24 @@ export default function NewProductPage({ updateID }) {
                     </div>
 
                     {/* Img */}
-                    <div>
-                        <label htmlFor="image" className="rounded bg-blue-500 px-4 py-2 text-white">
-                            Post Image
+                    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-gray-300 p-4">
+                        <img
+                            src={updateID && actualImage ? backendApi + actualImage : defaultImg}
+                            alt={fields.title}
+                            className="h-24 w-24 shrink-0 rounded-2xl border border-gray-200 object-cover"
+                        />
+                        <label
+                            htmlFor="image"
+                            className="inline-flex cursor-pointer items-center rounded-full bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700"
+                        >
+                            Scegli immagine
                         </label>
-                        {updateID && actualImage && (
-                            <img src={backendApi + actualImage} alt={fields.title} />
-                        )}
                         <input
                             type="file"
                             id="image"
                             name="image"
                             accept="image/*"
+                            className="sr-only"
                             onChange={(e) =>
                                 setFields((actual) => ({
                                     ...actual,
@@ -231,7 +253,7 @@ export default function NewProductPage({ updateID }) {
                     {/* Tasto Creazione Prodotto */}
                     <button
                         type="submit"
-                        className="rounded-md bg-blue-600 px-5 py-2 font-medium text-white hover:bg-blue-700"
+                        className="mx-auto block rounded-full bg-gray-700 px-6 py-2.5 font-medium text-white transition hover:bg-gray-600"
                     >
                         {updateID ? 'Aggiorna' : 'Crea'} Prodotto
                     </button>
