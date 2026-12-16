@@ -50,7 +50,7 @@ export default function SingleProductPage() {
             {isLoading && <Loader />}
             {error !== "" && <Alert type="danger">{error}</Alert>}
             {product !== null && (
-                <article className="mx-auto mt-8 max-w-3xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="mx-auto mt-8 max-w-3xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
                     <h1 className="mb-4 text-3xl font-bold text-gray-900">
                         {product.title}
                     </h1>
@@ -70,7 +70,14 @@ export default function SingleProductPage() {
                     </p>
                     <Link to={`/update-product/${id}`}>EDIT</Link>
                     <DeleteProduct id={id} />
-                </article>
+                    {product.image && (
+                        <img
+                            className="mb-4"
+                            src={backendApi + product.image}
+                            alt={product.title}
+                        />
+                    )}
+                </div>
             )}
         </section>
     )

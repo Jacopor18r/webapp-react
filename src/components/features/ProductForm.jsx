@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { backendApi } from "../../libs/vars";
+import Alert from "../ui/Alert";
 
 export default function NewProductPage({ updateID }) {
 
@@ -17,6 +18,8 @@ export default function NewProductPage({ updateID }) {
     });
 
     const [categories, setCategories] = useState([]);
+    const [actualImage, setActualImage] = useState(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         async function fetchCategories() {
@@ -26,15 +29,16 @@ export default function NewProductPage({ updateID }) {
             setCategories(data);
             if (updateID) {
                 const response = await fetch(`${backendApi}products/${updateID}`);
-                const product = await response.json();
+                const data = await response.json();
 
                 setFields({
-                    title: product.title,
-                    description: product.description,
-                    price: product.price,
-                    isPublic: product.isPublic,
-                    categoryId: product.category.id,
+                    title: data.title,
+                    description: data.description,
+                    price: data.price,
+                    isPublic: data.isPublic,
+                    categoryId: data.category.id,
                 });
+                setActualImage(data.image);
             } else {
                 setFields(actual => ({
                     ...actual,
@@ -48,18 +52,42 @@ export default function NewProductPage({ updateID }) {
     async function handleSubmit(e) {
         e.preventDefault();
 
-        const callURL = updateID ? `${backendApi}product/${updateID}` : `${backendApi}product`;
+        const callURL = updateID
+            ? `${backendApi}products/${updateID}`
+            : `${backendApi}products`;
+
         const method = updateID ? 'PATCH' : 'POST';
+
+        const formData = new FormData();
+
+        for (const key in fields) {
+            if (fields[key] !== null) {
+                formData.append(key, fields[key]);
+            }
+        }
+
         const response = await fetch(callURL, {
             method,
-            body: JSON.stringify(fields),
-            headers: {
-                'Content-Type': 'application/json'
-            }
+            body: formData,
         });
 
+        if (response.status === 400) {
+            setError("I dati inseriti non sono validi.");
+            return;
+        }
+
+        if (response.status === 404) {
+            setError("Prodotto non trovato.");
+            return;
+        }
+
+        if (!response.ok) {
+            setError("Si è verificato un errore.");
+            return;
+        }
+
         const data = await response.json();
-        navigate(`/product/${data.id}`)
+        navigate(`/product/${data.id}`);
     }
 
     return (
@@ -170,6 +198,9 @@ export default function NewProductPage({ updateID }) {
                         <label htmlFor="image" className="rounded bg-blue-500 px-4 py-2 text-white">
                             Post Image
                         </label>
+                        {updateID && actualImage && (
+                            <img src={backendApi + actualImage} alt={fields.title} />
+                        )}
                         <input
                             type="file"
                             id="image"
@@ -184,12 +215,15 @@ export default function NewProductPage({ updateID }) {
                         />
                     </div>
 
+                    {/* Avviso Errore */}
+                    {error && <Alert type="danger">{error}</Alert>}
+
                     {/* Tasto Creazione Prodotto */}
                     <button
                         type="submit"
                         className="rounded-md bg-blue-600 px-5 py-2 font-medium text-white hover:bg-blue-700"
                     >
-                        Create Post
+                        {updateID ? 'Aggiorna' : 'Crea'} Prodotto
                     </button>
                 </form>
             </div >
