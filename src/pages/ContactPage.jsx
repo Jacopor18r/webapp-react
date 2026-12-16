@@ -2,16 +2,13 @@ export default function ContactPage() {
     return (
         <section className="flex min-h-[70vh] items-center justify-center bg-white px-6 py-12">
             <div className="w-full max-w-2xl rounded-3xl border border-gray-200 bg-white px-8 py-12 text-center shadow-2xl shadow-gray-300/80 sm:px-14">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
-                    Contatti
-                </p>
 
                 <h1 className="mt-3 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
                     Hai una domanda?
                 </h1>
 
                 <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-gray-600">
-                    Per informazioni sui prodotti 3D, puoi contattarmi
+                    Per maggiori informazioni sui prodotti 3D, puoi contattarci
                     attraverso uno dei recapiti qui sotto.
                 </p>
 
