@@ -5,11 +5,13 @@ import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 import DeleteProduct from "../components/features/DeleteProduct";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleProductPage() {
 
     const { id } = useParams();
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth0()
     const [product, setProduct] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
@@ -68,8 +70,15 @@ export default function SingleProductPage() {
                     <p className="mb-4 text-xl font-semibold text-gray-800">
                         Prezzo: €{product.price}
                     </p>
-                    <Link to={`/update-product/${id}`}>EDIT</Link>
-                    <DeleteProduct id={id} />
+                    {isAuthenticated && (
+                        <>
+                            <Link
+                                to={`/update-product/${id}`}>EDIT
+                            </Link>
+                            <DeleteProduct id={id} />
+                        </>
+                    )}
+
                     {product.image && (
                         <img
                             className="mb-4"

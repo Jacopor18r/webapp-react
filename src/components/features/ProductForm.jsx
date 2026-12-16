@@ -3,10 +3,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { backendApi } from "../../libs/vars";
 import Alert from "../ui/Alert";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function NewProductPage({ updateID }) {
 
     const navigate = useNavigate();
+    const { isLoading, isAuthenticated } = useAuth0();
 
     const [fields, setFields] = useState({
         title: "",
@@ -49,6 +51,12 @@ export default function NewProductPage({ updateID }) {
         fetchCategories();
     }, [updateID]);
 
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated) {
+            navigate('/404');
+        }
+    }, [isLoading, isAuthenticated, navigate])
+
     async function handleSubmit(e) {
         e.preventDefault();
 
@@ -89,6 +97,8 @@ export default function NewProductPage({ updateID }) {
         const data = await response.json();
         navigate(`/product/${data.id}`);
     }
+
+
 
     return (
         <section className="mx-auto mt-8 w-full max-w-3xl px-4">
