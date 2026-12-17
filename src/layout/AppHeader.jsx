@@ -1,7 +1,7 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { useState } from "react";
 import { NavLink, Link } from "react-router";
-import { TextAlignJustify, UserShield } from "lucide-react";
+import { LogOut, TextAlignJustify, UserShield } from "lucide-react";
 
 const navLink = [
     {
@@ -10,17 +10,17 @@ const navLink = [
         auth0: false,
     },
     {
-        label: 'About',
+        label: 'Chi Siamo',
         path: '/about',
         auth0: false,
     },
     {
-        label: 'Product',
+        label: 'Prodotti',
         path: '/product',
         auth0: false,
     },
     {
-        label: 'Contact',
+        label: 'Contatti',
         path: '/contact',
         auth0: false,
     },
@@ -39,6 +39,7 @@ export default function AppHeader() {
     const handleLogout = () => {
         setMenuOpen(false);
         setAdminOpen(false);
+        sessionStorage.removeItem("loginToastShown");
         logout();
     };
 
@@ -76,7 +77,7 @@ export default function AppHeader() {
                                     to={item.path}
                                     onClick={() => setMenuOpen(false)}
                                     className={({ isActive }) =>
-                                        `block rounded-xl px-1 py-3 text-left text-gray-800 hover:bg-gray-100 md:rounded-none md:px-0 md:py-0 md:hover:bg-transparent ${isActive ? "underline underline-offset-8" : ""
+                                        `block rounded-xl px-1 py-3 text-left text-gray-800 transition hover:bg-gray-100 hover:text-gray-500 md:rounded-none md:px-0 md:py-0 md:hover:bg-transparent ${isActive ? "underline underline-offset-8" : ""
                                         }`
                                     }
                                 >
@@ -93,7 +94,7 @@ export default function AppHeader() {
                                     onClick={() => setMenuOpen(false)}
                                     className="block rounded-xl px-1 py-3 text-left text-gray-800 hover:bg-gray-100"
                                 >
-                                    New Product
+                                    Nuovo Prodotto
                                 </NavLink>
                             </li>
 
@@ -101,9 +102,10 @@ export default function AppHeader() {
                                 <button
                                     type="button"
                                     onClick={handleLogout}
-                                    className="w-full rounded-xl px-1 py-3 text-left text-gray-800 hover:bg-gray-100"
+                                    className="flex w-full items-center gap-2 rounded-xl px-1 py-3 text-left text-gray-800 hover:bg-gray-100"
                                 >
-                                    Logout
+                                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                                    Esci
                                 </button>
                             </li>
                         </>
@@ -129,15 +131,16 @@ export default function AppHeader() {
                                 onClick={() => setAdminOpen(false)}
                                 className="block rounded-xl px-4 py-3 text-gray-800 hover:bg-gray-100"
                             >
-                                New Product
+                                Nuovo Prodotto
                             </NavLink>
 
                             <button
                                 type="button"
                                 onClick={handleLogout}
-                                className="w-full rounded-xl px-4 py-3 text-left text-gray-800 hover:bg-gray-100"
+                                className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-gray-800 hover:bg-gray-100"
                             >
-                                Logout
+                                <LogOut className="h-4 w-4" aria-hidden="true" />
+                                Esci
                             </button>
                         </div>
                     )}

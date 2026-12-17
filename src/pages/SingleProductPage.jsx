@@ -72,9 +72,14 @@ export default function SingleProductPage() {
                                 Prezzo: €{product.price}
                             </p>
 
-                            <span className="mt-6 inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-600">
-                                {product.category.name}
-                            </span>
+                            <div className="mt-6 flex flex-wrap items-center gap-2">
+                                <span className="inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-600">
+                                    {product.category.name}
+                                </span>
+                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${product.isAvailable ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                                    {product.isAvailable ? "Disponibile" : "Non disponibile"}
+                                </span>
+                            </div>
 
                             <p className="mt-4 text-base leading-7 text-gray-600">
                                 {product.description}

@@ -1,15 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router";
 import { toast } from "react-toastify";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function HomePage() {
     const { isAuthenticated, isLoading } = useAuth0()
-    const loginToastShown = useRef(false);
 
     useEffect(() => {
-        if (!isLoading && isAuthenticated && !loginToastShown.current) {
-            loginToastShown.current = true;
+        if (!isLoading && isAuthenticated && !sessionStorage.getItem("loginToastShown")) {
+            sessionStorage.setItem("loginToastShown", "true");
             toast.success("Login eseguito con successo");
         }
     }, [isAuthenticated, isLoading]);

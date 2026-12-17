@@ -16,6 +16,7 @@ export default function NewProductPage({ updateID }) {
         description: "",
         price: "",
         isPublic: false,
+        isAvailable: true,
         categoryId: 0,
         image: null,
     });
@@ -39,6 +40,7 @@ export default function NewProductPage({ updateID }) {
                     description: data.description,
                     price: data.price,
                     isPublic: data.isPublic,
+                    isAvailable: data.isAvailable,
                     categoryId: data.category.id,
                 });
                 setActualImage(data.image);
@@ -180,15 +182,48 @@ export default function NewProductPage({ updateID }) {
                         ></input>
                         <label
                             htmlFor="public"
-                            className={`relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isPublic ? "bg-green-600" : "bg-red-600"
+                            className={`relative inline-flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isPublic ? "bg-green-600" : "bg-red-600"
                                 }`}
                         >
                             <span
-                                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${fields.isPublic ? "translate-x-5" : "translate-x-0.5"
+                                className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-all ${fields.isPublic ? "right-0.5" : "left-0.5"
                                     }`}
                             />
                             <span className="sr-only">
                                 {fields.isPublic ? "Prodotto pubblico" : "Prodotto privato"}
+                            </span>
+                        </label>
+                    </div>
+
+                    {/* Disponibile-Non disponibile */}
+                    <div className="flex items-center gap-3">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Vuoi rendere questo prodotto{" "}
+                            <strong className="font-bold text-gray-700">
+                                {fields.isAvailable ? "non disponibile" : "disponibile"}
+                            </strong>
+                            ?
+                        </span>
+                        <input
+                            id="available"
+                            type="checkbox"
+                            checked={fields.isAvailable}
+                            onChange={(e) =>
+                                setFields((actual) => ({ ...actual, isAvailable: e.target.checked }))
+                            }
+                            className="peer sr-only"
+                        ></input>
+                        <label
+                            htmlFor="available"
+                            className={`relative inline-flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isAvailable ? "bg-green-600" : "bg-red-600"
+                                }`}
+                        >
+                            <span
+                                className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-all ${fields.isAvailable ? "right-0.5" : "left-0.5"
+                                    }`}
+                            />
+                            <span className="sr-only">
+                                {fields.isAvailable ? "Prodotto disponibile" : "Prodotto non disponibile"}
                             </span>
                         </label>
                     </div>
