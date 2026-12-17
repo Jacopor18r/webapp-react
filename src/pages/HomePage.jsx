@@ -1,15 +1,23 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
-import Alert from "../components/ui/Alert";
+import { toast } from "react-toastify";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function HomePage() {
-    const { isAuthenticated } = useAuth0()
+    const { isAuthenticated, isLoading } = useAuth0()
+    const loginToastShown = useRef(false);
+
+    useEffect(() => {
+        if (!isLoading && isAuthenticated && !loginToastShown.current) {
+            loginToastShown.current = true;
+            toast.success("Login eseguito con successo");
+        }
+    }, [isAuthenticated, isLoading]);
 
     return (
         <section className="bg-white px-6 py-16 sm:py-20">
             <div className="mx-auto max-w-6xl">
                 <div className="max-w-3xl">
-                    {isAuthenticated && <Alert>Login eseguito con successo</Alert>}
                     <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
                         Esplora il mondo 3D
                     </p>
