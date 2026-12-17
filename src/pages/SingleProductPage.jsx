@@ -6,6 +6,8 @@ import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 import DeleteProduct from "../components/features/DeleteProduct";
 import { useAuth0 } from "@auth0/auth0-react";
+import { SquarePen } from "lucide-react";
+import defaultImg from "../assets/defaultIMG.png";
 
 export default function SingleProductPage() {
 
@@ -52,40 +54,50 @@ export default function SingleProductPage() {
             {isLoading && <Loader />}
             {error !== "" && <Alert type="danger">{error}</Alert>}
             {product !== null && (
-                <div className="mx-auto mt-8 max-w-3xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                    <h1 className="mb-4 text-3xl font-bold text-gray-900">
-                        {product.title}
-                    </h1>
-                    <div className="mb-6 flex flex-wrap gap-3 text-sm text-gray-600">
-                        <span className="rounded-full bg-gray-100 px-3 py-1">
-                            {product.category.name}
-                        </span>
-                        <span className="rounded-full bg-gray-100 px-3 py-1">
-                            {new Date(product.createdAt).toLocaleDateString("it-IT")}
-                        </span>
+                <div className="mx-auto mb-10 mt-8 max-w-5xl rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-300/80 sm:p-8">
+                    <div className="grid items-start gap-8 md:grid-cols-2">
+                        <div className="aspect-square w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+                            <img
+                                className="h-full w-full object-cover"
+                                src={product.image ? backendApi + product.image : defaultImg}
+                                alt={product.title}
+                            />
+                        </div>
+
+                        <div>
+                            <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+                                {product.title}
+                            </h1>
+                            <p className="mt-3 text-[22px] font-semibold text-gray-900">
+                                Prezzo: €{product.price}
+                            </p>
+
+                            <span className="mt-6 inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-600">
+                                {product.category.name}
+                            </span>
+
+                            <p className="mt-4 text-base leading-7 text-gray-600">
+                                {product.description}
+                            </p>
+
+                            <p className="mt-6 text-sm text-gray-500">
+                                Creato il {new Date(product.createdAt).toLocaleDateString("it-IT")}
+                            </p>
+
+                            {isAuthenticated && (
+                                <div className="mt-4 flex items-center gap-2">
+                                    <Link
+                                        to={`/update-product/${id}`}
+                                        aria-label="Modifica prodotto"
+                                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-200 text-black transition hover:bg-sky-300"
+                                    >
+                                        <SquarePen className="h-5 w-5" />
+                                    </Link>
+                                    <DeleteProduct id={id} />
+                                </div>
+                            )}
+                        </div>
                     </div>
-
-                    <p className="leading-relaxed text-gray-700">{product.description}</p>
-
-                    <p className="mb-4 text-xl font-semibold text-gray-800">
-                        Prezzo: €{product.price}
-                    </p>
-                    {isAuthenticated && (
-                        <>
-                            <Link
-                                to={`/update-product/${id}`}>EDIT
-                            </Link>
-                            <DeleteProduct id={id} />
-                        </>
-                    )}
-
-                    {product.image && (
-                        <img
-                            className="mb-4"
-                            src={backendApi + product.image}
-                            alt={product.title}
-                        />
-                    )}
                 </div>
             )}
         </section>

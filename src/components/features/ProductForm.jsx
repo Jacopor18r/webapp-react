@@ -105,6 +105,7 @@ export default function NewProductPage({ updateID }) {
         <section className="mx-auto mb-10 w-full max-w-3xl px-4">
             <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-300/80 sm:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
+
                     {/* Titolo */}
                     <div className="space-y-2">
                         <label htmlFor="title"
