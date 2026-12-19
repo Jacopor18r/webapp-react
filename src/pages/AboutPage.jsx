@@ -11,11 +11,11 @@ export default function AboutPage() {
                 />
 
                 <p className="mt-8 text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
-                    Chi sono ?
+                    Chi sono?
                 </p>
 
                 <h1 className="mt-3 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
-                    Ciao, sono Jacopo il creatore di questo blog.
+                    Ciao, sono Jacopo, il creatore di questo blog.
                 </h1>
 
                 <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-gray-600">

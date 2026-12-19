@@ -11,7 +11,7 @@ export default function DeleteProduct({ id }) {
     async function handleDelete(e) {
         e.preventDefault();
 
-        const hasAccepted = confirm('Sicuro di voler eliminare questo prodotto?');
+        const hasAccepted = confirm('Sei sicuro di voler eliminare questo prodotto?');
 
         if (!hasAccepted) {
             return;
@@ -29,16 +29,16 @@ export default function DeleteProduct({ id }) {
 
             if (!response.ok) {
                 if (response.status === 404) {
-                    throw new Error('Prodotto non trovato');
+                    throw new Error('Prodotto non trovato.');
                 } else if (response.status === 401) {
-                    throw new Error('Richiesta non autorizzata');
+                    throw new Error('Richiesta non autorizzata.');
                 } else {
-                    throw new Error('Richiesta non disponibile, riprova più tardi');
+                    throw new Error('Servizio non disponibile. Riprova più tardi.');
                 }
             }
 
             navigate('/product');
-            toast.success('Prodotto eliminato correttamente');
+            toast.success('Prodotto eliminato correttamente.');
         } catch (e) {
             toast.error(e.message);
         }

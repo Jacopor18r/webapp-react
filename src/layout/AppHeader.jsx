@@ -10,7 +10,7 @@ const navLink = [
         auth0: false,
     },
     {
-        label: 'Chi Siamo',
+        label: 'Chi Sono',
         path: '/about',
         auth0: false,
     },
@@ -40,7 +40,7 @@ export default function AppHeader() {
         setMenuOpen(false);
         setAdminOpen(false);
         sessionStorage.removeItem("loginToastShown");
-        logout();
+        logout({ logoutParams: { returnTo: window.location.origin } });
     };
 
     return (
@@ -118,7 +118,7 @@ export default function AppHeader() {
                     <button
                         type="button"
                         onClick={() => setAdminOpen(!adminOpen)}
-                        aria-label="Menu Admin"
+                        aria-label="Apri menu admin"
                         className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100"
                     >
                         <UserShield className="h-5 w-5 text-black" aria-hidden="true" />

@@ -1,1 +1,1 @@
-export const backendApi = 'http://localhost:3000/';
+export const backendApi = import.meta.env.VITE_BACKEND_API;

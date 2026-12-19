@@ -97,7 +97,7 @@ export default function NewProductPage({ updateID }) {
             }
 
             if (!response.ok) {
-                throw new Error("Si è verificato un errore.");
+                throw new Error("Si è verificato un errore durante il salvataggio. Riprova più tardi.");
             }
 
             const data = await response.json();

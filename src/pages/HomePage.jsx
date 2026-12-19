@@ -9,7 +9,7 @@ export default function HomePage() {
     useEffect(() => {
         if (!isLoading && isAuthenticated && !sessionStorage.getItem("loginToastShown")) {
             sessionStorage.setItem("loginToastShown", "true");
-            toast.success(`Ciao ${user.nickname} sei loggato correttamente`);
+            toast.success(`Ciao ${user.nickname}, hai effettuato l'accesso.`);
         }
     }, [isAuthenticated, isLoading, user]);
 

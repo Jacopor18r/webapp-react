@@ -27,7 +27,7 @@ export default function ProductPage() {
         }
 
         fetchProducts();
-    }, []);
+    }, [getAccessTokenSilently, isAuthenticated]);
 
     return (
         <section className="mx-auto w-full max-w-6xl px-6 py-12">
