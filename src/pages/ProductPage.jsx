@@ -3,16 +3,24 @@ import { Link } from "react-router";
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import noImgFile from "../assets/defaultIMG.png";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function ProductPage() {
     const [products, setProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
+    const { isAuthenticated, getAccessTokenSilently } = useAuth0();
 
     useEffect(() => {
         async function fetchProducts() {
             setIsLoading(true)
             await new Promise((res) => setTimeout(res, 500));
-            const response = await fetch(`${backendApi}products`);
+            const response = await fetch(`${backendApi}products`, {
+                headers: isAuthenticated
+                    ? {
+                        Authorization: `Bearer ${await getAccessTokenSilently()}`,
+                    }
+                    : {},
+            });
             const data = await response.json();
             setProducts(data);
             setIsLoading(false);
@@ -51,6 +59,11 @@ export default function ProductPage() {
                             <h3 className="text-lg font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
                                 {product.title}
                             </h3>
+                            {!product.isPublic && (
+                                < span >
+                                    privato
+                                </span>
+                            )}
                             <p className={`mt-1 text-sm font-semibold ${product.isAvailable ? "text-green-600" : "text-red-600"}`}>
                                 {product.isAvailable ? "Disponibile" : "Non disponibile"}
                             </p>
@@ -58,6 +71,6 @@ export default function ProductPage() {
                     </Link>
                 ))}
             </div>
-        </section>
+        </section >
     )
 }
