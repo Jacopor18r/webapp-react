@@ -4,14 +4,14 @@ import { toast } from "react-toastify";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function HomePage() {
-    const { isAuthenticated, isLoading } = useAuth0()
+    const { isAuthenticated, isLoading, user } = useAuth0()
 
     useEffect(() => {
         if (!isLoading && isAuthenticated && !sessionStorage.getItem("loginToastShown")) {
             sessionStorage.setItem("loginToastShown", "true");
-            toast.success("Login eseguito con successo");
+            toast.success(`Ciao ${user.nickname} sei loggato correttamente`);
         }
-    }, [isAuthenticated, isLoading]);
+    }, [isAuthenticated, isLoading, user]);
 
     return (
         <section className="bg-white px-6 py-16 sm:py-20">

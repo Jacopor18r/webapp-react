@@ -12,11 +12,11 @@ createRoot(document.getElementById('root')).render(
       authorizationParams={{
         redirect_uri: window.location.origin,
         audience: import.meta.env.VITE_AUTH0_AUDIENCE,
-        cacheLocation: 'localstorage',
       }}
       useRefreshTokens
+      cacheLocation="localstorage"
     >
       <App />
     </Auth0Provider>
-  </StrictMode>,
+  </StrictMode >,
 )
