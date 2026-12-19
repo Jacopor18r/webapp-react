@@ -13,20 +13,25 @@ export default function SingleProductPage() {
 
     const { id } = useParams();
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth0()
+    const { isAuthenticated, isLoading: authLoading, getAccessTokenSilently } = useAuth0()
     const [product, setProduct] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
 
     useEffect(() => {
+        if (authLoading) return;
+
         async function fetchProduct() {
 
 
             try {
-                // setIsLoading(true);
-                // await new Promise((res) => setTimeout(res, 2000));
-
-                const response = await fetch(`${backendApi}products/${id}`);
+                const response = await fetch(`${backendApi}products/${id}`, {
+                    headers: isAuthenticated
+                        ? {
+                            Authorization: `Bearer ${await getAccessTokenSilently()}`,
+                        }
+                        : {},
+                });
 
                 if (!response.ok) {
                     if (response.status === 404 || response.status === 400) {
@@ -47,7 +52,7 @@ export default function SingleProductPage() {
         }
 
         fetchProduct();
-    }, [id, navigate])
+    }, [id, navigate, isAuthenticated, authLoading, getAccessTokenSilently])
 
     return (
         <section>
