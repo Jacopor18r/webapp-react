@@ -9,7 +9,7 @@ import defaultImg from "../../assets/defaultIMG.png";
 export default function NewProductPage({ updateID }) {
 
     const navigate = useNavigate();
-    const { isLoading, isAuthenticated } = useAuth0();
+    const { isLoading, isAuthenticated, getAccessTokenSilently } = useAuth0();
 
     const [fields, setFields] = useState({
         title: "",
@@ -77,28 +77,34 @@ export default function NewProductPage({ updateID }) {
             }
         }
 
+        const token = await getAccessTokenSilently();
+
         const response = await fetch(callURL, {
             method,
             body: formData,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            }
         });
 
-        if (response.status === 400) {
-            setError("I dati inseriti non sono validi.");
-            return;
-        }
+        try {
+            if (response.status === 400) {
+                throw new Error("I dati inseriti non sono validi.");
+            }
 
-        if (response.status === 404) {
-            setError("Prodotto non trovato.");
-            return;
-        }
+            if (response.status === 404) {
+                throw new Error("Prodotto non trovato.");
+            }
 
-        if (!response.ok) {
-            setError("Si è verificato un errore.");
-            return;
-        }
+            if (!response.ok) {
+                throw new Error("Si è verificato un errore.");
+            }
 
-        const data = await response.json();
-        navigate(`/product/${data.id}`);
+            const data = await response.json();
+            navigate(`/product/${data.id}`);
+        } catch (e) {
+            setError(e.message);
+        }
     }
 
 
