@@ -11,7 +11,7 @@ import defaultImg from "../assets/defaultIMG.png";
 
 export default function SingleProductPage() {
 
-    const { id } = useParams();
+    const { productId } = useParams();
     const navigate = useNavigate();
     const { isAuthenticated, isLoading: authLoading, getAccessTokenSilently } = useAuth0()
     const [product, setProduct] = useState(null);
@@ -22,10 +22,10 @@ export default function SingleProductPage() {
         if (authLoading) return;
 
         async function fetchProduct() {
-
+            setIsLoading(true);
 
             try {
-                const response = await fetch(`${backendApi}products/${id}`, {
+                const response = await fetch(`${backendApi}products/${productId}`, {
                     headers: isAuthenticated
                         ? {
                             Authorization: `Bearer ${await getAccessTokenSilently()}`,
@@ -52,7 +52,7 @@ export default function SingleProductPage() {
         }
 
         fetchProduct();
-    }, [id, navigate, isAuthenticated, authLoading, getAccessTokenSilently])
+    }, [productId, navigate, isAuthenticated, authLoading, getAccessTokenSilently])
 
     return (
         <section>
@@ -78,6 +78,11 @@ export default function SingleProductPage() {
                             </p>
 
                             <div className="mt-6 flex flex-wrap items-center gap-2">
+                                {product.category?.parent && (
+                                    <span className="inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-600">
+                                        {product.category.parent.name}
+                                    </span>
+                                )}
                                 <span className="inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gray-600">
                                     {product.category?.name}
                                 </span>
@@ -97,13 +102,13 @@ export default function SingleProductPage() {
                             {isAuthenticated && (
                                 <div className="mt-4 flex items-center gap-2">
                                     <Link
-                                        to={`/update-product/${id}`}
+                                        to={`/update-product/${productId}`}
                                         aria-label="Modifica prodotto"
                                         className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-200 text-black transition hover:bg-sky-300"
                                     >
                                         <SquarePen className="h-5 w-5" />
                                     </Link>
-                                    <DeleteProduct id={id} />
+                                    <DeleteProduct id={productId} />
                                 </div>
                             )}
                         </div>

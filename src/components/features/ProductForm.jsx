@@ -5,6 +5,7 @@ import { backendApi } from "../../libs/vars";
 import Alert from "../ui/Alert";
 import { useAuth0 } from "@auth0/auth0-react";
 import defaultImg from "../../assets/defaultIMG.png";
+import { toSlug } from "../../libs/slug";
 
 export default function NewProductPage({ updateID }) {
 
@@ -22,43 +23,98 @@ export default function NewProductPage({ updateID }) {
     });
 
     const [categories, setCategories] = useState([]);
+    const [subcategories, setSubcategories] = useState([]);
+    const [parentCategoryId, setParentCategoryId] = useState(0);
     const [actualImage, setActualImage] = useState(null);
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        if (isLoading || !isAuthenticated) return;
+
         async function fetchCategories() {
-            const response = await fetch(`${backendApi}categories`);
-            const data = await response.json();
+            try {
+                const categoriesResponse = await fetch(`${backendApi}categories`);
 
-            setCategories(data);
-            if (updateID) {
-                const response = await fetch(`${backendApi}products/${updateID}`);
-                const data = await response.json();
+                if (!categoriesResponse.ok) {
+                    throw new Error("Errore nel recupero dei dati, riprova più tardi.");
+                }
 
-                setFields({
-                    title: data.title,
-                    description: data.description,
-                    price: data.price,
-                    isPublic: data.isPublic,
-                    isAvailable: data.isAvailable,
-                    categoryId: data.category.id,
-                });
-                setActualImage(data.image);
-            } else {
-                setFields(actual => ({
-                    ...actual,
-                    categoryId: data[0].id,
-                }));
+                const categoriesData = await categoriesResponse.json();
+                const subcategoriesResponse = await fetch(`${backendApi}subcategories`);
+
+                if (!subcategoriesResponse.ok) {
+                    throw new Error("Errore nel recupero dei dati, riprova più tardi.");
+                }
+
+                const subcategoriesData = await subcategoriesResponse.json();
+
+                setCategories(categoriesData);
+                setSubcategories(subcategoriesData);
+                if (updateID) {
+                    const response = await fetch(`${backendApi}products/${updateID}`, {
+                        headers: {
+                            Authorization: `Bearer ${await getAccessTokenSilently()}`,
+                        },
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 404 || response.status === 400) {
+                            navigate("/404");
+                            return;
+                        } else {
+                            throw new Error("Errore nel recupero dei dati, riprova più tardi.");
+                        }
+                    }
+
+                    const data = await response.json();
+
+                    setFields({
+                        title: data.title,
+                        description: data.description,
+                        price: data.price,
+                        isPublic: data.isPublic,
+                        isAvailable: data.isAvailable,
+                        categoryId: data.category.id,
+                    });
+                    setParentCategoryId(data.category.parentId || data.category.id);
+                    setActualImage(data.image);
+                } else {
+                    const firstCategory = categoriesData[0];
+                    const firstSubcategory = subcategoriesData.find(
+                        (subcategory) => subcategory.parentId === firstCategory?.id
+                    );
+
+                    setParentCategoryId(firstCategory?.id || 0);
+                    setFields(actual => ({
+                        ...actual,
+                        categoryId: firstSubcategory?.id || firstCategory?.id || 0,
+                    }));
+                }
+            } catch (e) {
+                setError(e.message);
             }
         }
         fetchCategories();
-    }, [updateID]);
+    }, [updateID, isLoading, isAuthenticated, getAccessTokenSilently, navigate]);
 
     useEffect(() => {
         if (!isLoading && !isAuthenticated) {
             navigate('/404');
         }
     }, [isLoading, isAuthenticated, navigate])
+
+    function handleCategoryChange(e) {
+        const categoryId = Number(e.target.value);
+        const firstSubcategory = subcategories.find(
+            (subcategory) => subcategory.parentId === categoryId
+        );
+
+        setParentCategoryId(categoryId);
+        setFields((actual) => ({
+            ...actual,
+            categoryId: firstSubcategory?.id || categoryId,
+        }));
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -101,7 +157,14 @@ export default function NewProductPage({ updateID }) {
             }
 
             const data = await response.json();
-            navigate(`/product/${data.id}`);
+            const subcategory = subcategories.find((subcategory) => subcategory.id === data.categoryId);
+            const category = categories.find((category) => category.id === subcategory?.parentId);
+
+            if (subcategory && category) {
+                navigate(`/product/${toSlug(category.name)}/${toSlug(subcategory.name)}/${data.id}`);
+            } else {
+                navigate('/product');
+            }
         } catch (e) {
             setError(e.message);
         }
@@ -243,6 +306,28 @@ export default function NewProductPage({ updateID }) {
 
                         <select
                             id="category"
+                            value={parentCategoryId}
+                            onChange={handleCategoryChange}
+                            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
+                        >
+                            {/* <option value="">Seleziona una categoria</option> */}
+                            {categories.map((category) => (
+                                <option key={category.id} value={category.id}>
+                                    {category.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    {/* Sottocategoria */}
+                    <div className="space-y-2">
+                        <label htmlFor="subcategory" className="block text-xs font-semibold uppercase tracking-wider text-gray-500"
+                        >
+                            Sottocategoria prodotto
+                        </label>
+
+                        <select
+                            id="subcategory"
                             value={fields.categoryId}
                             onChange={(e) =>
                                 setFields((actual) => ({
@@ -252,12 +337,13 @@ export default function NewProductPage({ updateID }) {
                             }
                             className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         >
-                            {/* <option value="">Seleziona una categoria</option> */}
-                            {categories.map((category) => (
-                                <option key={category.id} value={category.id}>
-                                    {category.name}
-                                </option>
-                            ))}
+                            {subcategories
+                                .filter((subcategory) => subcategory.parentId === parentCategoryId)
+                                .map((subcategory) => (
+                                    <option key={subcategory.id} value={subcategory.id}>
+                                        {subcategory.name}
+                                    </option>
+                                ))}
                         </select>
                     </div>
 

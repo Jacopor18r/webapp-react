@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ProductPage from "./pages/ProductPage";
+import CategoryPage from "./pages/CategoryPage";
+import SubcategoryPage from "./pages/SubcategoryPage";
 import ContactPage from "./pages/ContactPage";
 import AppLayout from "./layout/AppLayout";
 import NotFound from "./pages/NotFound";
@@ -22,7 +24,9 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/product" element={<ProductPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/product/:id" element={<SingleProductPage />} />
+          <Route path="/product/:categorySlug" element={<CategoryPage />} />
+          <Route path="/product/:categorySlug/:subcategorySlug" element={<SubcategoryPage />} />
+          <Route path="/product/:categorySlug/:subcategorySlug/:productId" element={<SingleProductPage />} />
           <Route path="/new-product" element={<NewProductPage />} />
           <Route path="/update-product/:id" element={<UpdateProductPage />} />
           <Route path={import.meta.env.VITE_ADMIN_PAGE} element={<LoginPage />} />
