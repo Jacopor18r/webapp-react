@@ -376,7 +376,9 @@ export default function NewProductPage({ updateID }) {
                     </div>
 
                     {/* Avviso Errore */}
-                    {error && <Alert type="danger">{error}</Alert>}
+                    <div className="min-h-14 [&>p]:mt-0">
+                        {error && <Alert type="danger">{error}</Alert>}
+                    </div>
 
                     {/* Tasto Creazione Prodotto */}
                     <button

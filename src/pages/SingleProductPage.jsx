@@ -6,7 +6,7 @@ import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 import DeleteProduct from "../components/features/DeleteProduct";
 import { useAuth0 } from "@auth0/auth0-react";
-import { SquarePen } from "lucide-react";
+import { SquarePen, Undo2 } from "lucide-react";
 import defaultImg from "../assets/defaultIMG.png";
 
 export default function SingleProductPage() {
@@ -55,7 +55,17 @@ export default function SingleProductPage() {
     }, [productId, navigate, isAuthenticated, authLoading, getAccessTokenSilently])
 
     return (
-        <section>
+        <section className="px-4 sm:px-6">
+            <div className="mx-auto mt-8 flex max-w-5xl justify-start">
+                <button
+                    type="button"
+                    onClick={() => navigate(-1)}
+                    aria-label="Torna indietro"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-700 transition hover:bg-gray-100"
+                >
+                    <Undo2 className="h-4 w-4" />
+                </button>
+            </div>
             {isLoading && <Loader />}
             {error !== "" && <Alert type="danger">{error}</Alert>}
             {product !== null && (

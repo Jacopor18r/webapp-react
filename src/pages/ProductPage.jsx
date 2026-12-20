@@ -33,16 +33,20 @@ export default function ProductPage() {
     }, []);
 
     return (
-        <section className="mx-auto w-full max-w-6xl px-6 py-12">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
-                Catalogo
-            </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
-                Le nostre categorie
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600">
-                Scegli una categoria per esplorare i nostri prodotti.
-            </p>
+        <section className="mx-auto w-full max-w-6xl px-6 pt-4 pb-8">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+                <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">
+                        Catalogo
+                    </p>
+                    <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
+                        Le nostre categorie
+                    </h1>
+                </div>
+                <p className="max-w-md text-sm leading-6 text-gray-600">
+                    Scegli una categoria per esplorare i nostri prodotti.
+                </p>
+            </div>
 
             {isLoading && <Loader />}
 

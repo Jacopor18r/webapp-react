@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { backendApi } from "../libs/vars";
 import { toSlug } from "../libs/slug";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 import SubcategoryGrid from "../components/features/SubcategoryGrid";
+import { Undo2 } from "lucide-react";
 
 export default function CategoryPage() {
 
@@ -63,12 +64,14 @@ export default function CategoryPage() {
 
     return (
         <section className="mx-auto w-full max-w-6xl px-6 py-12">
-            <Link
-                to="/product"
-                className="text-sm font-medium text-gray-600 hover:text-gray-900 hover:underline hover:underline-offset-4"
+            <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Torna indietro"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-700 transition hover:bg-gray-100"
             >
-                Torna alle categorie
-            </Link>
+                <Undo2 className="h-4 w-4" />
+            </button>
 
             {isLoading && <Loader />}
             {error !== "" && <Alert type="danger">{error}</Alert>}

@@ -9,10 +9,10 @@ export default function ProductGrid({ products, categorySlug, subcategorySlug })
                 <Link
                     key={product.id}
                     to={`/product/${categorySlug}/${subcategorySlug}/${product.id}`}
-                    className="group overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50"
+                    className="group relative overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50"
                 >
                     <img
-                        className="h-64 w-full object-cover"
+                        className="h-64 w-full bg-gray-100 object-contain"
                         src={product.image ? backendApi + product.image : noImgFile}
                         alt={product.title}
                     />
@@ -20,15 +20,15 @@ export default function ProductGrid({ products, categorySlug, subcategorySlug })
                         <h3 className="text-lg font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
                             {product.title}
                         </h3>
-                        {!product.isPublic && (
-                            <span>
-                                privato
-                            </span>
-                        )}
                         <p className={`mt-1 text-sm font-semibold ${product.isAvailable ? "text-green-600" : "text-red-600"}`}>
                             {product.isAvailable ? "Disponibile" : "Non disponibile"}
                         </p>
                     </div>
+                    {!product.isPublic && (
+                        <span className="absolute bottom-3 right-3 rounded-full bg-red-600 px-2 py-0.5 text-xs font-semibold text-white">
+                            privato
+                        </span>
+                    )}
                 </Link>
             ))}
         </div>
