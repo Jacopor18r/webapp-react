@@ -10,10 +10,10 @@ export default function CategoryGrid({ categories }) {
                 <Link
                     key={category.id}
                     to={`/product/${toSlug(category.name)}`}
-                    className={`group overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50 lg:col-span-2 ${index === 0 ? "lg:col-start-2" : ""}`}
+                    className={`group overflow-hidden rounded-3xl border border-gray-200 bg-white p-4 pb-0 transition hover:shadow-xl hover:shadow-gray-300/50 lg:col-span-2 ${index === 0 ? "lg:col-start-2" : ""}`}
                 >
                     <img
-                        className="h-64 w-full object-cover"
+                        className="h-64 w-full rounded-2xl object-cover"
                         src={category.image ? backendApi + category.image : noImgFile}
                         alt={category.name}
                     />
