@@ -3,6 +3,14 @@ import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import CategoryGrid from "../components/features/CategoryGrid";
 
+const categoryOrder = {
+    "Stampanti 3d": 1,
+    "Stampanti a resina": 2,
+    "Filamenti": 3,
+    "Liquidi resina": 4,
+    "Accessori": 5,
+};
+
 export default function ProductPage() {
     const [categories, setCategories] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -13,7 +21,11 @@ export default function ProductPage() {
             await new Promise((res) => setTimeout(res, 500));
             const response = await fetch(`${backendApi}categories`);
             const data = await response.json();
-            setCategories(data);
+            setCategories(
+                data.sort(
+                    (a, b) => (categoryOrder[a.name] || 99) - (categoryOrder[b.name] || 99)
+                )
+            );
             setIsLoading(false);
         }
 

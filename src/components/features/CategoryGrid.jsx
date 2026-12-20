@@ -5,12 +5,12 @@ import noImgFile from "../../assets/defaultIMG.png";
 
 export default function CategoryGrid({ categories }) {
     return (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+            {categories.map((category, index) => (
                 <Link
                     key={category.id}
                     to={`/product/${toSlug(category.name)}`}
-                    className="group overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50"
+                    className={`group overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50 lg:col-span-2 ${index === 0 ? "lg:col-start-2" : ""}`}
                 >
                     <img
                         className="h-64 w-full object-cover"
