@@ -36,8 +36,8 @@ export default function HomePage() {
     }, [isAuthenticated, isLoading, user]);
 
     return (
-        <section className="flex min-h-[calc(100vh-11rem)] flex-col justify-center bg-white px-6 py-4">
-            <div className="mx-auto w-full max-w-6xl">
+        <section className="mx-auto flex min-h-[calc(100vh-10.5rem)] w-full max-w-6xl flex-col justify-center px-6 py-12">
+            <div className="w-full">
                 <div className="max-w-3xl">
                     <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
                         Esplora il mondo 3D
@@ -68,7 +68,7 @@ export default function HomePage() {
                         </h2>
                     </div>
 
-                    <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         {featured.map((item) => (
                             <Link
                                 key={item.title}
@@ -78,9 +78,9 @@ export default function HomePage() {
                                 <img
                                     src={backendApi + item.image}
                                     alt={item.title}
-                                    className="h-44 w-full object-cover sm:h-48"
+                                    className="h-56 w-full bg-white object-contain sm:h-64"
                                 />
-                                <div className="p-4">
+                                <div className="p-5">
                                     <p className="text-sm text-gray-500">{item.label}</p>
                                     <h3 className="mt-1 text-lg font-medium text-gray-900 group-hover:underline group-hover:underline-offset-4">
                                         {item.title}
