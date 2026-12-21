@@ -12,7 +12,7 @@ export default function ProductGrid({ products, categorySlug, subcategorySlug })
                     className="group relative overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50"
                 >
                     <img
-                        className="h-64 w-full bg-gray-100 object-contain"
+                        className="h-64 w-full bg-white object-contain"
                         src={product.image ? backendApi + product.image : noImgFile}
                         alt={product.title}
                     />

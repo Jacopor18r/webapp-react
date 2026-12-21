@@ -36,7 +36,7 @@ export default function ProductPage() {
         <section className="mx-auto w-full max-w-6xl px-6 pt-4 pb-8">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
                 <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">
+                    <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
                         Catalogo
                     </p>
                     <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">

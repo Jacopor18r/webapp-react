@@ -10,10 +10,10 @@ export default function SubcategoryGrid({ subcategories, categorySlug }) {
                 <Link
                     key={subcategory.id}
                     to={`/product/${categorySlug}/${toSlug(subcategory.name)}`}
-                    className="group overflow-hidden rounded-3xl border border-gray-200 bg-white p-4 pb-0 transition hover:shadow-xl hover:shadow-gray-300/50"
+                    className="group overflow-hidden rounded-3xl border border-gray-200 bg-white transition hover:shadow-xl hover:shadow-gray-300/50"
                 >
                     <img
-                        className="h-64 w-full rounded-2xl object-cover"
+                        className="h-64 w-full bg-white object-contain"
                         src={subcategory.image ? backendApi + subcategory.image : noImgFile}
                         alt={subcategory.name}
                     />

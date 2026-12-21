@@ -36,7 +36,7 @@ export default function HomePage() {
     }, [isAuthenticated, isLoading, user]);
 
     return (
-        <section className="mx-auto flex min-h-[calc(100vh-10.5rem)] w-full max-w-6xl flex-col justify-center px-6 py-12">
+        <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12">
             <div className="w-full">
                 <div className="max-w-3xl">
                     <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">

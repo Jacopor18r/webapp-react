@@ -71,9 +71,9 @@ export default function SingleProductPage() {
             {product !== null && (
                 <div className="mx-auto mb-10 mt-8 max-w-5xl rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-300/80 sm:p-8">
                     <div className="grid items-start gap-8 md:grid-cols-2">
-                        <div className="aspect-square w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+                        <div className="aspect-square w-full overflow-hidden rounded-2xl border border-gray-200 bg-white">
                             <img
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-contain"
                                 src={product.image ? backendApi + product.image : defaultImg}
                                 alt={product.title}
                             />

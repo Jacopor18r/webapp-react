@@ -72,6 +72,7 @@ export default function AppHeader() {
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
+                aria-expanded={menuOpen}
                 className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-gray-100 md:hidden"
             >
                 <TextAlignJustify className="h-6 w-6" aria-hidden="true" />
@@ -133,6 +134,7 @@ export default function AppHeader() {
                         type="button"
                         onClick={() => setAdminOpen(!adminOpen)}
                         aria-label="Apri menu admin"
+                        aria-expanded={adminOpen}
                         className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100"
                     >
                         <UserShield className="h-5 w-5 text-black" aria-hidden="true" />

@@ -7,6 +7,14 @@ import { useAuth0 } from "@auth0/auth0-react";
 import defaultImg from "../../assets/defaultIMG.png";
 import { toSlug } from "../../libs/slug";
 
+const categoryOrder = {
+    "Stampanti 3d": 1,
+    "Stampanti a resina": 2,
+    "Filamenti": 3,
+    "Liquidi resina": 4,
+    "Accessori": 5,
+};
+
 export default function NewProductPage({ updateID }) {
 
     const navigate = useNavigate();
@@ -17,7 +25,7 @@ export default function NewProductPage({ updateID }) {
         description: "",
         price: "",
         isPublic: false,
-        isAvailable: true,
+        isAvailable: false,
         categoryId: 0,
         image: null,
     });
@@ -48,7 +56,11 @@ export default function NewProductPage({ updateID }) {
 
                 const subcategoriesData = await subcategoriesResponse.json();
 
-                setCategories(categoriesData);
+                setCategories(
+                    [...categoriesData].sort(
+                        (a, b) => (categoryOrder[a.name] || 99) - (categoryOrder[b.name] || 99)
+                    )
+                );
                 setSubcategories(subcategoriesData);
                 if (updateID) {
                     const response = await fetch(`${backendApi}products/${updateID}`, {
@@ -78,17 +90,6 @@ export default function NewProductPage({ updateID }) {
                     });
                     setParentCategoryId(data.category.parentId || data.category.id);
                     setActualImage(data.image);
-                } else {
-                    const firstCategory = categoriesData[0];
-                    const firstSubcategory = subcategoriesData.find(
-                        (subcategory) => subcategory.parentId === firstCategory?.id
-                    );
-
-                    setParentCategoryId(firstCategory?.id || 0);
-                    setFields(actual => ({
-                        ...actual,
-                        categoryId: firstSubcategory?.id || firstCategory?.id || 0,
-                    }));
                 }
             } catch (e) {
                 setError(e.message);
@@ -105,14 +106,11 @@ export default function NewProductPage({ updateID }) {
 
     function handleCategoryChange(e) {
         const categoryId = Number(e.target.value);
-        const firstSubcategory = subcategories.find(
-            (subcategory) => subcategory.parentId === categoryId
-        );
 
         setParentCategoryId(categoryId);
         setFields((actual) => ({
             ...actual,
-            categoryId: firstSubcategory?.id || categoryId,
+            categoryId: 0,
         }));
     }
 
@@ -173,7 +171,7 @@ export default function NewProductPage({ updateID }) {
 
 
     return (
-        <section className="mx-auto mb-10 w-full max-w-3xl px-4">
+        <section className="mb-10 w-full">
             <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-300/80 sm:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
 
@@ -231,69 +229,30 @@ export default function NewProductPage({ updateID }) {
                         ></input>
                     </div>
 
-                    {/* Pubblico-Privato */}
-                    <div className="flex items-center gap-3">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Vuoi rendere questo prodotto{" "}
-                            <strong className="font-bold text-gray-700">
-                                {fields.isPublic ? "privato" : "pubblico"}
-                            </strong>
-                            ?
-                        </span>
-                        <input
-                            id="public"
-                            type="checkbox"
-                            checked={fields.isPublic}
-                            onChange={(e) =>
-                                setFields((actual) => ({ ...actual, isPublic: e.target.checked }))
-                            }
-                            className="peer sr-only"
-                        ></input>
-                        <label
-                            htmlFor="public"
-                            className={`relative inline-flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isPublic ? "bg-green-600" : "bg-red-600"
-                                }`}
-                        >
-                            <span
-                                className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-all ${fields.isPublic ? "right-0.5" : "left-0.5"
-                                    }`}
+                    {/* Stato prodotto */}
+                    <div className="space-y-3">
+                        <label className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Vuoi rendere questo prodotto pubblico?
+                            <input
+                                type="checkbox"
+                                checked={fields.isPublic}
+                                onChange={(e) =>
+                                    setFields((actual) => ({ ...actual, isPublic: e.target.checked }))
+                                }
+                                className="h-4 w-4 cursor-pointer rounded border-gray-300 accent-gray-900"
                             />
-                            <span className="sr-only">
-                                {fields.isPublic ? "Prodotto pubblico" : "Prodotto privato"}
-                            </span>
                         </label>
-                    </div>
 
-                    {/* Disponibile-Non disponibile */}
-                    <div className="flex items-center gap-3">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Vuoi rendere questo prodotto{" "}
-                            <strong className="font-bold text-gray-700">
-                                {fields.isAvailable ? "non disponibile" : "disponibile"}
-                            </strong>
-                            ?
-                        </span>
-                        <input
-                            id="available"
-                            type="checkbox"
-                            checked={fields.isAvailable}
-                            onChange={(e) =>
-                                setFields((actual) => ({ ...actual, isAvailable: e.target.checked }))
-                            }
-                            className="peer sr-only"
-                        ></input>
-                        <label
-                            htmlFor="available"
-                            className={`relative inline-flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 shadow-sm transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400 peer-focus-visible:ring-offset-2 ${fields.isAvailable ? "bg-green-600" : "bg-red-600"
-                                }`}
-                        >
-                            <span
-                                className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-all ${fields.isAvailable ? "right-0.5" : "left-0.5"
-                                    }`}
+                        <label className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Vuoi rendere questo prodotto disponibile?
+                            <input
+                                type="checkbox"
+                                checked={fields.isAvailable}
+                                onChange={(e) =>
+                                    setFields((actual) => ({ ...actual, isAvailable: e.target.checked }))
+                                }
+                                className="h-4 w-4 cursor-pointer rounded border-gray-300 accent-gray-900"
                             />
-                            <span className="sr-only">
-                                {fields.isAvailable ? "Prodotto disponibile" : "Prodotto non disponibile"}
-                            </span>
                         </label>
                     </div>
 
@@ -306,11 +265,12 @@ export default function NewProductPage({ updateID }) {
 
                         <select
                             id="category"
-                            value={parentCategoryId}
+                            value={parentCategoryId || ""}
                             onChange={handleCategoryChange}
+                            required
                             className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
                         >
-                            {/* <option value="">Seleziona una categoria</option> */}
+                            <option value="">Seleziona una categoria</option>
                             {categories.map((category) => (
                                 <option key={category.id} value={category.id}>
                                     {category.name}
@@ -328,15 +288,18 @@ export default function NewProductPage({ updateID }) {
 
                         <select
                             id="subcategory"
-                            value={fields.categoryId}
+                            value={fields.categoryId || ""}
                             onChange={(e) =>
                                 setFields((actual) => ({
                                     ...actual,
                                     categoryId: Number(e.target.value),
                                 }))
                             }
-                            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200"
+                            required
+                            disabled={!parentCategoryId}
+                            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-200 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400"
                         >
+                            <option value="">Seleziona una sottocategoria</option>
                             {subcategories
                                 .filter((subcategory) => subcategory.parentId === parentCategoryId)
                                 .map((subcategory) => (
@@ -348,7 +311,7 @@ export default function NewProductPage({ updateID }) {
                     </div>
 
                     {/* Img */}
-                    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-gray-300 p-4">
+                    <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-dashed border-gray-300 p-4">
                         <img
                             src={updateID && actualImage ? backendApi + actualImage : defaultImg}
                             alt={fields.title}
